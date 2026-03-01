@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loading...</title>
+  <style>
+body{
+  margin:0;
+  height:100vh;
+  background:black;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  color:white;
+  font-family:Arial;
+}
+
+.video-box{
+  width:260px;
+  border-radius:16px;
+  box-shadow:0 0 20px red;
+  overflow:hidden;
+}
+
+video{
+  width:100%;
+  display:block;
+}
+
+.loading-text{
+  margin-top:12px;
+}
+
+.bar{
+  width:260px;
+  height:6px;
+  background:#333;
+  border-radius:10px;
+  overflow:hidden;
+  margin-top:6px;
+}
+
+.fill{
+  height:100%;
+  width:0%;
+  background:red;
+  animation:load 15s linear forwards;
+}
+
+@keyframes load{
+  to{width:100%;}
+}
+</style>
+ </head>
+ <body>
+  <div class="video-box">
+   <video autoplay muted playsinline>
+    <source src="video.mp4" type="video/mp4">
+   </video>
+  </div>
+  <div class="loading-text">Loading...</div>
+  <div class="bar">
+   <div class="fill"></div>
+  </div>
+  <audio id="music" src="lagu.mp3" autoplay loop></audio>
+  <script>
+// paksa audio jalan di HP
+document.body.addEventListener("click", () => {
+  document.getElementById("music").play();
+});
+
+// pindah ke index.html setelah 15 detik
+setTimeout(()=>{
+  window.location.href="index.html";
+},15000);
+</script>
+ </body>
+</html>

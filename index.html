@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment</title>
+
+<style>
+body{
+  margin:0;
+  background:#000;
+  color:#fff;
+  font-family:Arial;
+  text-align:center;
+}
+
+/* JUDUL */
+h2{
+  margin-top:40px;
+}
+
+/* TOMBOL */
+button{
+  background:red;
+  color:white;
+  border:none;
+  padding:10px 18px;
+  border-radius:8px;
+  font-size:14px;
+}
+
+/* PAYMENT */
+.pay{
+  margin-top:30px;
+}
+.item{
+  background:#111;
+  width:85%;
+  margin:12px auto;
+  padding:12px;
+  border-radius:10px;
+}
+
+/* QRIS POPUP */
+#qrisBox{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.85);
+}
+#qrisBox img{
+  width:260px;
+  margin-top:20vh;
+  border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- AUDIO -->
+<audio autoplay loop>
+  <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<h2>PAYMENT</h2>
+
+<!-- TOMBOL QRIS -->
+<button onclick="openQRIS()">QRIS</button>
+
+<div class="pay">
+
+  <div class="item">
+    DANA<br>
+    085199656106<br>
+    <button onclick="copyText('085199656106')">Salin</button>
+  </div>
+
+  <div class="item">
+    GOPAY<br>
+    085199656106<br>
+    <button onclick="copyText('085199656106')">Salin</button>
+  </div>
+
+  <div class="item">
+    OVO<br>
+    085199656106<br>
+    <button onclick="copyText('085199656106')">Salin</button>
+  </div>
+
+</div>
+
+<!-- POPUP QRIS -->
+<div id="qrisBox" onclick="closeQRIS()">
+  <img src="gris.png">
+</div>
+
+<script>
+function copyText(text){
+  navigator.clipboard.writeText(text);
+  alert("Nomor berhasil disalin");
+}
+function openQRIS(){
+  document.getElementById("qrisBox").style.display="block";
+}
+function closeQRIS(){
+  document.getElementById("qrisBox").style.display="none";
+}
+</script>
+
+</body>
+</html>
